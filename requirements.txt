@@ -1,5 +1,7 @@
 flask>=3.0
 cryptography>=42
 argon2-cffi>=23.1   # installed from the start so the MD5 -> Argon2 fix needs no new install
-pytest>=8
+pyjwt>=2.8
+pymysql>=1.1
 python-dotenv>=1.0
+pytest>=8

@@ -1,0 +1,28 @@
+# StudentPay database (MariaDB) for local demos.
+#   sh scripts/setup.sh        # certs + .env with random passwords (first time)
+#   docker compose up -d # start MariaDB on localhost:3308
+#   .venv/bin/python server.py  # start the app on https://localhost:4101
+name: studentpay
+
+services:
+  db:
+    image: mariadb:latest
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: studentpay
+      MARIADB_USER: studentpay
+      MARIADB_PASSWORD: ${STUDENTPAY_DB_PASSWORD:?run sh scripts/setup.sh first}
+      MARIADB_ROOT_PASSWORD: ${STUDENTPAY_DB_ROOT_PASSWORD:?run sh scripts/setup.sh first}
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/mariadb.cnf:/etc/mysql/conf.d/zz-studentpay.cnf:ro
+      - ./certs:/certs:ro
+    ports: ["3308:3306"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db-data:

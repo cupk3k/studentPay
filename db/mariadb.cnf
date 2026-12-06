@@ -1,0 +1,8 @@
+# StudentPay database server settings (mounted into the MariaDB container).
+# Weak on purpose for the Crypto Fire Drill demo. Do not copy into production.
+[mariadb]
+ssl_ca   = /certs/ca.crt
+ssl_cert = /certs/db.crt
+ssl_key  = /certs/db.key
+require_secure_transport = ON
+tls_version = TLSv1.2
