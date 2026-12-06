@@ -40,9 +40,8 @@ if ! grep -q '^STUDENTPAY_DB_PASSWORD=' "$ENV"; then
   {
     echo "# Created by scripts/setup.sh (local demo only)"
     echo "STUDENTPAY_DB_PASSWORD=$(openssl rand -hex 16)"
-    echo "STUDENTPAY_DB_ROOT_PASSWORD=$(openssl rand -hex 16)"
   } >> "$ENV"
-  echo "created .env with random database passwords"
+  echo "created .env with a random database password"
 fi
 
 # Receipt signing key (HMAC), so receipts still verify after a restart.

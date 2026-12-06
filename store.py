@@ -1,5 +1,5 @@
 """Data layer. Two backends with the same functions:
-  - "mariadb" (default): the real database, over TLS (see db/mariadb.cnf, docker-compose.yml)
+  - "mariadb" (default): the real database, over TLS (started by scripts/db.sh, settings in db/mariadb.cnf)
   - "memory": no database, for unit tests and the drill's test runs (STUDENTPAY_DB=memory)
 
 Passwords are stored as hash_password() output; card tokens are stored only RSA-wrapped.
